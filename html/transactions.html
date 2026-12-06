@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6fa">
+    <title>Transactions | Northstar Finance</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/app.js" defer></script>
+  </head>
+  <body data-page="transactions">
+    <div class="app-shell">
+      <aside class="sidebar" data-sidebar>
+        <a class="brand" href="/">NORTHSTAR<span>FINANCE</span></a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-list" aria-label="Main navigation">
+          <a class="nav-link" href="../html/dashboard.html"><span class="nav-icon">⌂</span>Overview</a>
+          <a class="nav-link active" href="../html/transactions.html"><span class="nav-icon">⇄</span>Transactions</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-box"><strong>Need a hand?</strong><p>Review the API reference for available account features.</p><a class="docs-link" href="../api-docs">API documentation</a></div>
+          <button class="button logout-button" type="button" data-logout><span class="nav-icon">↪</span>Sign out</button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <div class="topbar-left"><button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle navigation">☰</button><p class="page-title">Transactions</p></div>
+          <div class="topbar-right"><span class="avatar" data-user-initial>A</span><span class="user-meta"><strong data-user-name>Account</strong><span>Personal account</span></span></div>
+        </header>
+        <section class="content">
+          <div class="page-heading"><div><h1>Transactions</h1><p>Review your activity or add funds securely through Paystack.</p></div></div>
+          <p class="form-message" data-page-message aria-live="polite"></p>
+          <div class="transactions-layout">
+            <section class="panel">
+              <div class="panel-heading"><h2>All activity</h2><span class="date-label" data-transaction-count>Loading...</span></div>
+              <div class="transaction-table-head"><span>Details</span><span>Date</span><span>Status</span><span>Amount</span></div>
+              <div class="transaction-list transaction-list-full" data-transactions><p class="loading-state">Loading your transactions...</p></div>
+            </section>
+            <section class="panel" id="new-transaction">
+              <div class="panel-heading"><h2>New transaction</h2></div>
+              <form class="transaction-form" data-transaction-form>
+                <p class="notice" data-transaction-notice aria-live="polite">Deposits are completed securely through Paystack. Your balance updates after payment verification.</p>
+                <div class="field"><label for="type">Transaction type</label><select id="type" name="type" required><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select></div>
+                <div class="field"><label for="amount">Amount (NGN)</label><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+                <div class="field" data-description-field hidden><label for="description">Description <span class="date-label">(optional)</span></label><textarea id="description" name="description" maxlength="500" placeholder="Add a note about this withdrawal"></textarea></div>
+                <button class="button button-primary" type="submit" data-transaction-submit>Continue to Paystack</button>
+                <p class="form-message" data-form-message aria-live="polite"></p>
+                <p class="form-help" data-transaction-help>Your balance updates after Paystack confirms the payment.</p>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

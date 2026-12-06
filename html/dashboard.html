@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6fa">
+    <title>Dashboard | Northstar Finance</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/app.js" defer></script>
+    <script src="../js/profile.js" defer></script>
+    <script src="../js/video.js" defer></script>
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar" data-sidebar>
+        <a class="brand" href="/">NORTHSTAR<span>FINANCE</span></a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-list" aria-label="Main navigation">
+          <a class="nav-link active" href="../html/dashboard.html"><span class="nav-icon">⌂</span>Overview</a>
+          <a class="nav-link" href="../html/transactions.html"><span class="nav-icon">⇄</span>Transactions</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-box"><strong>Need a hand?</strong><p>Review the API reference for available account features.</p><a class="docs-link" href="../api-docs">API documentation</a></div>
+          <button class="button logout-button" type="button" data-logout><span class="nav-icon">↪</span>Sign out</button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <div class="topbar-left"><button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle navigation">☰</button><p class="page-title">Overview</p></div>
+          <div class="topbar-right"><span class="avatar"><span data-user-initial>A</span><img data-user-avatar alt="Profile picture" hidden></span><span class="user-meta"><strong data-user-name>Account</strong><span>Personal account</span></span></div>
+        </header>
+        <section class="content">
+          <div class="page-heading"><div><h1>Your overview</h1><p>Here’s what’s happening with your account.</p></div><span class="date-label" data-current-date></span></div>
+          <p class="form-message" data-page-message aria-live="polite"></p>
+          <section class="panel profile-upload-panel">
+            <div class="panel-heading"><h2>Profile picture</h2></div>
+            <form class="profile-upload-form" data-profile-form>
+              <div class="field">
+                <label for="avatar">Choose a picture</label>
+                <input id="avatar" name="profile" type="file" accept="image/jpeg,image/png,image/webp" required>
+                <p class="form-help">JPEG, PNG or WebP. Maximum file size: 2 MB.</p>
+              </div>
+              <button class="button button-primary" type="submit">Upload picture</button>
+              <p class="form-message" data-avatar-message aria-live="polite"></p>
+              <p class="form-help">Your saved profile picture will appear in the account avatar above.</p>
+            </form>
+          </section>
+          <section class="panel profile-upload-panel">
+            <div class="panel-heading"><h2>Identity verification</h2></div>
+            <form class="profile-upload-form" data-video-form>
+              <div class="field">
+                <label for="verification-video">Choose a verification video</label>
+                <input
+                  id="verification-video"
+                  name="video"
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime"
+                  required
+                >
+                <p class="form-help">MP4, WebM or MOV. Maximum file size: 25 MB; maximum duration: 60 seconds.</p>
+              </div>
+              <button class="button button-primary" type="submit">Submit for verification</button>
+              <p class="form-message" data-video-message aria-live="polite"></p>
+              <p class="form-help">
+                Verification status:
+                <span class="status-pill" data-verification-status aria-live="polite">Not submitted</span>
+              </p>
+            </form>
+          </section>
+          <section class="panel deposit-panel" id="deposit-section">
+            <div class="panel-heading"><h2>Add funds</h2></div>
+            <form class="transaction-form" data-deposit-form>
+              <p class="notice">Deposits are securely processed through Paystack.</p>
+              <div class="field">
+                <label for="deposit-amount">Deposit amount (NGN)</label>
+                <input id="deposit-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+              </div>
+              <button class="button button-primary" type="submit">Continue to payment</button>
+              <p class="form-message" data-deposit-message aria-live="polite"></p>
+            </form>
+          </section>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-label">Total deposits<span class="stat-badge">↙</span></span><strong class="stat-value" data-deposits>—</strong><span class="stat-note">Completed deposits</span></article>
+            <article class="stat-card"><span class="stat-label">Total withdrawals<span class="stat-badge">↗</span></span><strong class="stat-value" data-withdrawals>—</strong><span class="stat-note">Completed withdrawals</span></article>
+            <article class="stat-card"><span class="stat-label">Transactions<span class="stat-badge">⇄</span></span><strong class="stat-value" data-count>—</strong><span class="stat-note">All account activity</span></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-heading"><h2>Recent activity</h2><a href="../html/transactions.html">View all</a></div>
+              <div class="transaction-list" data-recent-transactions><p class="loading-state">Loading your activity...</p></div>
+            </section>
+            <aside>
+              <section class="balance-panel">
+                <span class="stat-label">Available balance<span class="stat-badge">◇</span></span>
+                <strong class="balance-amount" data-balance>—</strong>
+                <span class="balance-caption">Current account balance</span>
+                <div class="quick-actions"><a class="button button-light" href="#deposit-section">Add funds</a><a class="button button-glass" href="../html/transactions.html#new-transaction">Withdraw</a></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

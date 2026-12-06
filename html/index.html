@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17233c">
+    <title>Northstar Finance</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/app.js" defer></script>
+  </head>
+  <body class="welcome-page">
+    <main class="welcome-card">
+      <header class="welcome-header">
+        <a class="brand" href="/" aria-label="Northstar Finance home">NORTHSTAR<span>FINANCE</span></a>
+        <a class="docs-link" href="html/api-docs.html">API docs</a>
+      </header>
+
+      <div class="welcome-grid">
+        <section class="welcome-copy">
+          <p class="eyebrow">YOUR MONEY, IN FOCUS</p>
+          <h1>A clearer view of your finances.</h1>
+          <p class="description">Manage your account, follow your activity, and stay in control from one simple dashboard.</p>
+          <div class="welcome-actions">
+            <a class="button button-primary" href="../html/login.html">Sign in</a>
+            <a class="button button-secondary" href="../html/signup.html">Create an account</a>
+          </div>
+          <p class="status" id="api-status" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Checking service status...
+          </p>
+        </section>
+
+        <section class="welcome-preview" aria-label="Account preview">
+          <div class="preview-topline">
+            <span>Available balance</span>
+            <span class="preview-menu" aria-hidden="true">•••</span>
+          </div>
+          <strong class="preview-balance">$40,000.00</strong>
+          <div class="preview-chart" aria-hidden="true">
+            <span style="height: 34%"></span>
+            <span style="height: 48%"></span>
+            <span style="height: 42%"></span>
+            <span style="height: 63%"></span>
+            <span style="height: 58%"></span>
+            <span style="height: 76%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 88%"></span>
+          </div>
+          <div class="preview-summary">
+            <div><span>Deposits</span><strong>+$12,800</strong></div>
+            <div><span>Withdrawals</span><strong>-$3,240</strong></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
